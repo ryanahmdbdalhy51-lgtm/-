@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --font-body: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    --app-scale: 1;
+  }
+
+  html {
+    font-family: var(--font-body);
+    font-size: calc(16px * var(--app-scale));
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[data-font-scale="normal"] {
+    --app-scale: 1;
+  }
+
+  html[data-font-scale="large"] {
+    --app-scale: 1.125;
+  }
+
+  html[data-font-scale="xlarge"] {
+    --app-scale: 1.25;
+  }
+
+  body {
+    font-family: var(--font-body);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-math {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* KaTeX refinement for high clarity on light & dark backgrounds */
+.katex {
+  font-size: 1.12em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.katex-display {
+  margin: 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}
+
+.dark .katex {
+  color: #edf1f5;
+}
+
+/* Safe area padding for iOS bottom tab bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Thin subtle scrollbar for horizontal math formulas */
+.formula-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.formula-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.formula-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

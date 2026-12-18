@@ -1,0 +1,6 @@
+{
+  "name": "مراجعة قوانين الكيمياء - ثالث ثانوي",
+  "description": "تطبيق عربي تفاعلي لمراجعة قوانين كيمياء الصف الثالث الثانوي في المنهج السعودي مع أمثلة محلولة ووضع اختبار ومفضلة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
